@@ -129,29 +129,28 @@ The `skill-creator` skill (a local copy, not included in this repository) provid
 
 ### Running an evaluation
 
+Attach `skill-creator` and ask the agent to evaluate a skill. It runs each test case with the skill and against a baseline, then grades the results. No script does that part. Once the runs are graded:
+
 ```bash
-# Run a single test case (with-skill vs. baseline)
-python skill-creator/scripts/run_eval.py --eval-file path/to/evals.json --case 0
+# Aggregate the graded runs of one iteration
+python skill-creator/scripts/aggregate_benchmark.py path/to/workspace/iteration-1 --skill-name skill-name
 
-# Aggregate results from multiple runs
-python skill-creator/scripts/aggregate_benchmark.py --results-dir path/to/results/
-
-# Generate an interactive HTML report
-python skill-creator/eval-viewer/generate_review.py --benchmark path/to/benchmark.json
-# Then open eval-viewer/viewer.html in a browser
+# Open the results in the browser
+python skill-creator/eval-viewer/generate_review.py path/to/workspace/iteration-1 --skill-name skill-name --benchmark path/to/workspace/iteration-1/benchmark.json
 ```
 
 ### Evaluation files
 
 | File | Purpose |
 |---|---|
-| `evals.json` | Test case definitions: prompt, files, assertions |
-| `eval_metadata.json` | Per-run metadata with assertion results |
+| `evals/<case-name>/` | One test case: prompt, expected outcome, graders, input files |
+| `evals/evals.json` | Test cases in the older format; still run, but new cases use folders |
+| `eval_metadata.json` | Per-test prompt and assertions, read by the viewer |
 | `grading.json` | Assertion results: text, passed, evidence |
 | `benchmark.json` | Aggregated pass rates, timing, token usage, deltas |
 | `feedback.json` | Human reviewer feedback per run |
 
-Full JSON schemas are documented in [skill-creator/references/schemas.md](skill-creator/references/schemas.md).
+All file formats are documented in [skill-creator/references/schemas.md](skill-creator/references/schemas.md).
 
 ### Description optimization
 
@@ -164,10 +163,10 @@ Do not run skill-creator's description-optimization loop (`scripts/run_loop.py`)
 1. Create a directory: `skill-name/`
 2. Write `SKILL.md` with frontmatter (`name`, `description`) and the workflow body
 3. Add focused reference files to `references/` — one file per domain
-4. Write at least three test cases in `evals/evals.json`
+4. Write at least three test cases, each in its own `evals/<case-name>/` folder
 5. Run the eval pipeline and fix issues
 6. Add `skill-name/ai-context.md` for maintainer notes (copy the header of an existing one)
-7. Package with `python skill-creator/scripts/package_skill.py --skill-dir skill-name/`
+7. Package from inside `skill-creator/` with `python -m scripts.package_skill ../skill-name <output-directory>` (needs PyYAML)
 
 **Design rules:**
 - Skills must be self-contained — no shared code or imports across skill directories
