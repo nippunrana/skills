@@ -19,6 +19,7 @@ A collection of production-ready AI agent skills packaged as `SKILL.md` files. E
 | [prompt-checker-builder](prompt-checker-builder/) | Pre-flight prompt scoring or Socratic prompt builder |
 | [debugger](debugger/) | Hypothesis-driven bug diagnosis across visual, code, API, and perf domains |
 | [code-security-and-cleanup](code-security-and-cleanup/) | Evidence-based security review and dead-code cleanup: read-only audit, then only approved changes |
+| [wp-block-content](wp-block-content/) | WordPress post and page content from HTML, text or an image: native blocks to paste into the editor, in the design of the source whatever the theme |
 | [wp-block-theme](wp-block-theme/) | WordPress FSE block theme development (templates, patterns, theme.json, AI client, WooCommerce) |
 
 `skill-creator` (create, test and benchmark skills) is used locally for the evaluation pipeline below but is not included in this repository.
@@ -111,6 +112,15 @@ Security review and dead-code cleanup for any codebase, built on evidence.
 - **Honest reports.** It never claims code is secure, never names a CVE from memory, and always says what was and was not checked.
 
 **Invocation:** explicit only. Attach the skill or name it; it never triggers on its own.
+
+---
+
+### wp-block-content
+Turns an HTML page, plain text or an image into the content of a WordPress post or page, built from native blocks. It first asks which version the site runs (7.1 is the minimum) and builds for that one. The result is one text file that is pasted once into the block editor (menu → Code editor), plus title, slug, excerpt, the steps for the pictures, and a list of what is still missing. The design of the source is kept in any theme, custom ones included; only the fonts come from the theme. The finished page loads nothing from other servers: pictures go into the media library, videos and maps become links. Pictures that are uploaded already are found there by link or file name, if the skill gets their links or the address of the site, and need no further step after pasting.
+
+A checker (`scripts/check.mjs`, needs Node 18 and, on the first run, internet) runs WordPress's own block code: it writes the classes and styles, adds the CSS that keeps the theme out, prepares the pictures for the upload, refuses to save when content would be lost, and points out problems with contrast, headings, links and widths. It can also write a preview file that shows the post in a WordPress inside the browser. Themes and plugins are not touched.
+
+**Triggers on:** WordPress post, blog post, page content, block editor, Gutenberg, HTML to blocks
 
 ---
 

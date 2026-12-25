@@ -1,0 +1,60 @@
+Turning an old Raspberry Pi into a print server
+
+Our office printer is from 2014. It has a USB port and nothing else, so for years people walked over with a laptop and a cable. Last month we put a Raspberry Pi behind it. Now everybody prints from their desk, phones included, and it cost us nothing because the Pi was lying in a drawer.
+
+"I had given up on that printer," says Marta Oliveira, who runs our front desk. "Now I forget it's even special."
+
+What you need: a Raspberry Pi 3 or newer, a micro SD card with at least 8 GB, the USB cable of the printer, and about 40 minutes.
+
+[photo: pi-behind-printer.jpg - the Pi stuck to the back of the printer with tape]
+
+Which Pi is good enough?
+We tried three that we had around.
+Pi 3B+, 1.9 W when idle, first page after 11 seconds
+Pi 4, 2.7 W when idle, first page after 7 seconds
+Pi 5, 3.1 W when idle, first page after 6 seconds
+The power was measured with a plug-in meter over one hour [1]. Our advice: take the oldest one you have. Nobody notices four seconds.
+
+Installing CUPS
+CUPS is the software that does the work. It has been part of most Linux systems for over twenty years. First, update the Pi and install it:
+
+sudo apt update && sudo apt install cups -y
+
+Then allow your own user to manage printers. Replace "pi" with your user name if it is different:
+
+sudo usermod -aG lpadmin pi
+
+Opening it to your network
+By default CUPS only talks to the Pi itself. Open the file /etc/cups/cupsd.conf, find the part that starts with <Location /> and change it so it looks like this:
+
+<Location />
+  Order allow,deny
+  Allow @LOCAL
+</Location>
+
+Save the file and restart CUPS with sudo systemctl restart cups.
+
+Careful: never open port 631 to the internet. Anybody could print on your paper, and old CUPS versions have security holes.
+
+Adding the printer
+1. Open https://raspberrypi.local:631 in a browser on any computer in the office. The browser warns about the certificate, which is expected here.
+2. Go to Administration, then Add Printer, and log in with the user name and password of the Pi.
+3. Choose your printer from the list. If it is missing, unplug the USB cable and plug it in again.
+4. Tick "Share This Printer". This is the step everybody forgets.
+5. Pick the driver that is closest to your model and print a test page.
+
+Here is a short video of the finished thing: https://vimeo.com/76979871
+
+Printing from your devices
+On a Mac: System Settings, Printers & Scanners, Add Printer. The printer shows up by itself.
+On Windows: Settings, Bluetooth & devices, Printers & scanners, Add device. If it does not show up, choose Add manually and enter http://raspberrypi.local:631/printers/office
+On an iPhone or iPad: nothing to set up. Tap Share, then Print.
+
+Questions people asked us
+Can two people print at the same time? Yes. CUPS keeps a queue and prints one job after the other.
+What happens after a power cut? The Pi starts again by itself, and so does CUPS. Jobs that were waiting are kept.
+Does the scanner work too? Not with CUPS. There is a separate program called SANE for that. We have not tried it.
+
+If you get stuck, the administrator's guide at https://www.cups.org/doc/admin.html is short and good.
+
+[1] With the printer switched off. A Pi that is printing needs about one watt more.

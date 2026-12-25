@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The slow train to the coast</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #22303c; --sand: #fbf6ee; --rust: #b4451f; --sea: #0b5c6b; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--sand); color: var(--ink); font: 400 1.1875rem/1.7 "Source Sans 3", sans-serif; }
+.topbar { background: #fff; border-bottom: 1px solid #e3d9c8; padding: 14px 24px; display: flex; justify-content: space-between; }
+.topbar a { color: var(--ink); text-decoration: none; margin-left: 20px; }
+.page { max-width: 720px; margin: 0 auto; padding: 56px 24px 80px; }
+h1, h2, .big { font-family: "Playfair Display", serif; font-weight: 700; }
+h1 { font-size: 3.25rem; line-height: 1.1; margin: 0 0 16px; }
+.lead { font-size: 1.5rem; line-height: 1.5; color: #51606d; margin: 0 0 32px; }
+h2 { font-size: 2rem; line-height: 1.2; color: var(--sea); margin: 56px 0 16px; }
+p { margin: 0 0 20px; }
+a { color: var(--rust); text-decoration-thickness: 2px; }
+figure { margin: 32px 0; }
+figure img { width: 100%; display: block; border-radius: 16px; }
+figcaption { font-size: 0.9375rem; color: #51606d; margin-top: 10px; }
+.big { font-size: 2.75rem; line-height: 1.15; text-align: center; margin: 56px 0; background: linear-gradient(90deg, #b4451f, #0b5c6b); -webkit-background-clip: text; background-clip: text; color: transparent; }
+blockquote { margin: 40px 0; padding: 4px 0 4px 28px; border-left: 6px solid var(--rust); font-size: 1.5rem; line-height: 1.5; font-style: italic; }
+blockquote footer { font-size: 1rem; font-style: normal; color: #51606d; margin-top: 8px; }
+table { width: 100%; border-collapse: collapse; margin: 24px 0; background: #fff; }
+th { background: var(--sea); color: #fff; text-align: left; padding: 12px 16px; }
+td { padding: 12px 16px; border-bottom: 1px solid #e3d9c8; }
+.tip { background: #dcedee; border-radius: 16px; padding: 24px 28px; margin: 40px 0; }
+.tip p { margin: 0; }
+.video { position: relative; padding-top: 56.25%; margin: 32px 0; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: 16px; }
+.cta { background: var(--ink); color: #fff; border-radius: 16px; padding: 40px; text-align: center; margin-top: 64px; }
+.cta h2 { color: #fff; margin: 0 0 8px; }
+.button { display: inline-block; background: #f2b84b; color: var(--ink); font-weight: 600; text-decoration: none; border-radius: 999px; padding: 14px 32px; margin-top: 8px; }
+footer.site { padding: 32px 24px; text-align: center; font-size: 0.9375rem; }
+@media (max-width: 600px) { h1 { font-size: 2.25rem; } .lead { font-size: 1.25rem; } .big { font-size: 1.875rem; } .cta { padding: 28px 20px; } }
+</style>
+</head>
+<body>
+<header class="topbar"><strong>Side Tracks</strong><nav><a href="/">Home</a><a href="/journeys">Journeys</a><a href="/about">About</a></nav></header>
+<main class="page">
+<article>
+<h1>The slow train to the coast</h1>
+<p class="lead">Four stops, one carriage, and a guard who knows every passenger. The branch line to Saltmarsh End is the best hour you can spend on rails.</p>
+<figure>
+<img src="https://images.unsplash.com/photo-1474487548417-781cb71495f3?w=1200&q=70" alt="A train on a curved track between trees">
+</figure>
+<p>The 9:12 leaves from platform 5, which is not really a platform but the end of platform 4. There is no announcement. You look for the short train and <a href="https://example.org/timetable">the handwritten timetable</a> in its window.</p>
+<p>After Mill Bridge the houses stop. The line follows the river, then the reeds, and at the third stop you have to ring a bell if you want to get off.</p>
+
+<h2>One carriage, four stops</h2>
+<figure>
+<img src="img/line-map.png" alt="Map of the line: Old Harbour Road, Mill Bridge, Reedham Halt and Saltmarsh End on the coast">
+<figcaption>The whole line is 31 kilometres long.</figcaption>
+</figure>
+<table>
+<thead><tr><th>Stop</th><th>Morning</th><th>Afternoon</th></tr></thead>
+<tbody>
+<tr><td>Old Harbour Road</td><td>9:12</td><td>14:40</td></tr>
+<tr><td>Mill Bridge</td><td>9:26</td><td>14:54</td></tr>
+<tr><td>Reedham Halt</td><td>9:51</td><td>15:19</td></tr>
+<tr><td>Saltmarsh End</td><td>10:14</td><td>15:42</td></tr>
+</tbody>
+</table>
+<p>The climb out of Mill Bridge is the only one. From there it rolls downhill to the sea:</p>
+<figure>
+<img src="data:image/png;base64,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" alt="Height profile: a hill after Mill Bridge, then a long way down to sea level">
+</figure>
+
+<p class="big">Nobody on this train is in a hurry.</p>
+
+<h2>What the guard told me</h2>
+<blockquote>
+<p>In winter I bring tea for the regulars. In summer I bring a bucket for the crabs.</p>
+<footer>Maren Tolk, guard since 1998</footer>
+</blockquote>
+<p>She also told me where to look: left after the bridge for herons, right before the last bend for the lighthouse.</p>
+<figure>
+<img src="https://picsum.photos/id/10/1200/800.jpg" alt="View over a forest to a lake with mountains behind it">
+<figcaption>Before the last bend.</figcaption>
+</figure>
+<div class="video"><iframe src="https://www.youtube.com/embed/jNQXAC9IVRw" title="Nineteen seconds from the platform" allowfullscreen></iframe></div>
+
+<h2>At the end of the line</h2>
+<p>From the station a boardwalk leads through the salt marsh. This is how to get the most out of three hours:</p>
+<ol>
+<li>Walk the boardwalk first, while the tide is out.</li>
+<li>Eat at the station kiosk. The fish rolls are gone by one o&rsquo;clock.</li>
+<li>Be back ten minutes early. The next train is tomorrow.</li>
+</ol>
+<figure>
+<img src="img/boardwalk.jpg" alt="A wooden boardwalk through the salt marsh towards the evening sun">
+</figure>
+<div class="tip"><p><strong>Good to know:</strong> dogs ride for free, bicycles need <a href="https://example.org/bicycles">a ticket of their own</a>.</p></div>
+
+<section class="cta">
+<h2>Ride along</h2>
+<p>A day ticket costs &euro;14 and is valid on every train.</p>
+<a class="button" href="https://example.org/tickets">Buy a day ticket</a>
+</section>
+</article>
+</main>
+<footer class="site">&copy; Side Tracks &middot; <a href="/imprint">Imprint</a></footer>
+</body>
+</html>

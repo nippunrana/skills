@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: plain-text-article
+expected_outcome: |
+  One file of valid native blocks in the site's own look: headings from h2 down, a table for the three models, code blocks with the exact commands and configuration, a numbered list, a link to the video on Vimeo, questions that can be opened or found by heading, a working note 1, and a named place for the missing photo.
+context:
+  scaffold_script: place-files.sh

@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: pictures-in-library
+expected_outcome: |
+  One file of valid native blocks for WordPress 7.2 that looks like courses.html. All seven pictures stand in their places with the links from the user's library, six of them with their IDs, so nothing has to be uploaded or imported again. For the seventh the answer says that its ID is missing and how to put that right.
+context:
+  scaffold_script: place-files.sh

@@ -35,6 +35,7 @@
 | `prompt-checker-builder` | Built | Yes |
 | `python-engineering` | Built | Yes |
 | `shopify-theme` | Built | Yes |
+| `wp-block-content` | Built | Yes |
 | `wp-block-theme` | Built | Yes |
 | `skill-creator` | Local only — copy of Anthropic's skill-creator, gitignored | — |
 

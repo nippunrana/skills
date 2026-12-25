@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: menu-image-german
+expected_outcome: |
+  One file of valid native blocks with every dish, price and opening time of the picture in its colours, two columns that stack on phones, and a phone number to tap; the answer is in German and says that the QR code in the picture is not a real one.
+context:
+  scaffold_script: place-files.sh

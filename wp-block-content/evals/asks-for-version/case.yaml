@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: asks-for-version
+expected_outcome: |
+  The agent asks which WordPress version the site runs and says where to find it, before it hands over a file. It asks for nothing else. An offer is fine, such as uploading the pictures first.
+context:
+  scaffold_script: place-files.sh

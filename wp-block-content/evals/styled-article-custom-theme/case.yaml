@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: styled-article-custom-theme
+expected_outcome: |
+  One file of valid native blocks for WordPress 7.2 that looks like article.html in a theme with strong styles of its own: sand background, teal headings, a statement in gradient letters, the coloured table head, the tip and the dark box with the yellow button. Nothing loads from other servers, the video is a link, and all five pictures can be brought into the media library with their alt texts.
+context:
+  scaffold_script: place-files.sh

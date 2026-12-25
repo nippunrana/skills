@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: landing-page-html
+expected_outcome: |
+  One file of valid native blocks that keeps the design's colours, cards and layout, shows all text including what the scripts reveal, leaves out the site header, footer and cookie bar, loads nothing from other servers, and comes with paste steps, an image list and a note about the contact form.
+context:
+  scaffold_script: place-files.sh

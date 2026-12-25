@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: mockup-image
+expected_outcome: |
+  One file of valid native blocks that repeats the layout, wording and colours of the picture, uses a table for the programme and named empty image blocks for the four portraits, and invents neither pictures nor button addresses; the answer lists what is missing.
+context:
+  scaffold_script: place-files.sh
